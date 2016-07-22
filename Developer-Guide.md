@@ -1,5 +1,3 @@
-## Developer Guide to the OWASP Knowledge Base
-
 This repository was created as a sister project to OWASP Seraphimdroid. Basically contains an Admin Portal for the Knowledge Base developed for the App as the newest plugin.
 
 Here exist two types of users on the Admin Portal and Guest users with Restricted Access.
