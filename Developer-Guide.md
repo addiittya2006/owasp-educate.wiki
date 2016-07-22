@@ -183,7 +183,7 @@ def is_admin?
   redirect_to(root_path, :alert => 'You can\'t access this Page.') and return unless current_user && current_user.admin?
 end
 ```
-<br><br>
+There are basically these 10 models that construct our app.
 ```
 ├── models
 │   ├── article.rb
@@ -197,7 +197,7 @@ end
 │   ├── usage.rb
 │   └── user.rb
 ```
-There are basically these 10 models that construct our app. Out of these Models 1 has been created by devise and 2 of them i.e. usage.rb and tag.rb are basically used to create Relationships for recording API. (using the through relation.)
+Out of these Models 1 has been created by devise and 2 of them i.e. usage.rb and tag.rb are basically used to create Relationships for recording API. (using the through relation.)
 ```ruby
 # tag.rb
 class Tag < ActiveRecord::Base
@@ -230,6 +230,8 @@ class Usage < ActiveRecord::Base
 end
 
 ```
+The Realtionships are as defined in the Image below.<br>
+![Relationships](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_MmpKOUJxRG5iTGc)
 There are very specific Routes defined for the app, according to the Usage of the App.
 ```ruby
 # routes.rb
@@ -266,5 +268,3 @@ end
 ```
 These Routes lead to the following routes.<br>
 ![routes](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_S1YtUUxOSE1MdGM)
-The Realtionships are as defined in the Image below.<br>
-![Relationships](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_MmpKOUJxRG5iTGc)
