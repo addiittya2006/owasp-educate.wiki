@@ -1,0 +1,1 @@
+Plugin Project for [OWASP Seraphimdroid](https://github.com/nikolamilosevic86/owasp-seraphimdroid).
