@@ -1,6 +1,14 @@
+## Developer Guide to the OWASP Knowledge Base
+
 This repository was created as a sister project to OWASP Seraphimdroid. Basically contains an Admin Portal for the Knowledge Base developed for the App as the newest plugin.
 
-Here exist two types of users on the Admin Portal and Guest users with Restricted Access.
+Here, on the Admin Portal there exist 2 types of Registered users and Guest users with Restricted Access:
+* Admin
+    An Admin has basically the Root or the Administrative privileges over all the information that exists on the Knowledge Base whether it be users, articles, categories etc.
+* Writer
+    A writer has basically the publishing rights for the Knowledge Base, they can go ahead and publish new articles with Tags, Categories, Pictures etc.
+* Guest(Restricted Access)
+    A guest has basically the viewing access over all the Public Data on the Knowledge Base like the published articles, feedback etc.
 
 ```
 ├── assets
@@ -70,6 +78,10 @@ There is Basic Image Upload and handling on the API supported for Articles and a
 # Use Paperclip for image handling and uploads
 gem 'paperclip'
 ```
+<br><br>
+#### Database Schema
+The Realtionships are as defined in the Image below.<br>
+![Relationships](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_MmpKOUJxRG5iTGc)
 <br><br>
 #### Implementation
 <br>
@@ -181,7 +193,7 @@ def is_admin?
   redirect_to(root_path, :alert => 'You can\'t access this Page.') and return unless current_user && current_user.admin?
 end
 ```
-There are basically these 10 models that construct our app.
+<br><br>
 ```
 ├── models
 │   ├── article.rb
@@ -195,7 +207,7 @@ There are basically these 10 models that construct our app.
 │   ├── usage.rb
 │   └── user.rb
 ```
-Out of these Models 1 has been created by devise and 2 of them i.e. usage.rb and tag.rb are basically used to create Relationships for recording API. (using the through relation.)
+There are basically these 10 models that construct our app. Out of these Models 1 has been created by devise and 2 of them i.e. usage.rb and tag.rb are basically used to create Relationships for recording API. (using the through relation.)
 ```ruby
 # tag.rb
 class Tag < ActiveRecord::Base
@@ -228,8 +240,6 @@ class Usage < ActiveRecord::Base
 end
 
 ```
-The Realtionships are as defined in the Image below.<br>
-![Relationships](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_MmpKOUJxRG5iTGc)
 There are very specific Routes defined for the app, according to the Usage of the App.
 ```ruby
 # routes.rb
@@ -264,5 +274,5 @@ resources :questions do
   put :downvote
 end
 ```
-These Routes lead to the following routes.<br>
+These Routes lead to the following routes.These basically refer to the Open Endpoints for the REST Interface.<br>
 ![routes](https://drive.google.com/uc?export=download&id=0B-lUWKmJuey_S1YtUUxOSE1MdGM)
