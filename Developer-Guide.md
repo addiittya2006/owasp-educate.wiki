@@ -1,5 +1,3 @@
-## Developer Guide to the OWASP Knowledge Base
-
 This repository was created as a sister project to OWASP Seraphimdroid. Basically contains an Admin Portal for the Knowledge Base developed for the App as the newest plugin.
 
 Here, on the Admin Portal there exist 2 types of Registered users and Guest users with Restricted Access:
@@ -193,7 +191,6 @@ def is_admin?
   redirect_to(root_path, :alert => 'You can\'t access this Page.') and return unless current_user && current_user.admin?
 end
 ```
-<br><br>
 ```
 ├── models
 │   ├── article.rb
